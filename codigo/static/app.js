@@ -62,7 +62,11 @@ async function horarios() {
 async function listar() {
   const turno = ++consultaLista;
   const params = new URLSearchParams({fecha: $("fecha").value});
-  const [reservas, resumen] = await Promise.all([api(`/api/reservas?${params}`), api(`/api/resumen?${params}`)]);
+  // La lista usa sus propios parámetros; el resumen sigue contando todos los recursos.
+  const paramsLista = new URLSearchParams(params);
+  const filtro = $("filtro-recurso");
+  if (filtro.value) paramsLista.set("recurso_id", filtro.value);
+  const [reservas, resumen] = await Promise.all([api(`/api/reservas?${paramsLista}`), api(`/api/resumen?${params}`)]);
   if (turno !== consultaLista) return;
   $("resumen").textContent = `${resumen.fecha}: ${resumen.total} reservas de ${resumen.capacidad} bloques diarios (${resumen.porcentaje} %).`;
   $("por-recurso").replaceChildren();
@@ -74,7 +78,9 @@ async function listar() {
   $("reservas").replaceChildren();
   if (!reservas.length) {
     const li = document.createElement("li");
-    li.textContent = "No hay reservas para esta fecha.";
+    li.textContent = filtro.value
+      ? `No hay reservas de ${filtro.selectedOptions[0].text} para esta fecha. Elige "Todos" para ver las demás.`
+      : "No hay reservas para esta fecha.";
     $("reservas").append(li);
   }
   for (const r of reservas) {
@@ -136,10 +142,14 @@ $("fecha").addEventListener("change", () => {
 });
 $("ver-horarios").addEventListener("click", () => horarios().catch((e) => informar(e.message, true)));
 $("actualizar").addEventListener("click", () => listar().catch((e) => informar(e.message, true)));
+$("filtro-recurso").addEventListener("change", () => listar().catch((e) => informar(e.message, true)));
 
 async function iniciar() {
   const recursos = await api("/api/recursos");
-  for (const r of recursos) $("recurso").add(new Option(`${r.nombre} — ${r.categoria}`, r.id));
+  for (const r of recursos) {
+    $("recurso").add(new Option(`${r.nombre} — ${r.categoria}`, r.id));
+    $("filtro-recurso").add(new Option(`${r.nombre} — ${r.categoria}`, r.id));
+  }
   await Promise.all([cargarPersonas(), listar()]);
 }
 iniciar().catch((error) => informar(error.message, true));
