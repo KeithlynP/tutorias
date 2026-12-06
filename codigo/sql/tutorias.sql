@@ -41,4 +41,5 @@ INSERT INTO personas (nombre, email) VALUES
 INSERT INTO recursos (nombre, categoria) VALUES
   ('Alex Rivera', 'Programación Python'),
   ('Sam Torres', 'Bases de datos'),
-  ('Dani Cruz', 'Matemáticas');
+  ('Dani Cruz', 'Matemáticas'),
+  ('José Maldonado', 'Física');
