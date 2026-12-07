@@ -1,0 +1,66 @@
+# Bitácora del equipo
+
+Proyecto elegido: C - Citas de tutoría (script `codigo/sql/tutorias.sql`)
+Integrantes y letras A B C: Arianna (A, ari762) · Aleny (B, bonillaylen-7) · Keithlyn (C, KeithlynP)
+Acuerdos de comunicación y revisión: nos comunicamos por WhatsApp. Cada tarea va en su propia rama y entra a `main` solo por pull request con la aprobación de otra integrante. Rotación de revisión: Arianna revisa a Aleny, Aleny revisa a Keithlyn y Keithlyn revisa a Arianna. Quien abre el PR es quien hace el merge. Para no editar el mismo archivo a la vez, avisamos antes de tocar `index.html` o `app.js`.
+
+| Tarea | Responsable | Revisor | Esfuerzo previsto | Evidencia o archivo | Estado |
+|---|---|---|---|---|---|
+| T1 Requisitos y boceto | Arianna | Keithlyn | 3 | (Ari: completar) | |
+| T2 Modelo y SQL | Aleny | Arianna | 3 | PR #2 (cuarto tutor en `tutorias.sql`), PR #4 (`diagrama_datos.png`) | Terminado |
+| T3 Configuración y conexión | Keithlyn | Aleny | 3 | PR #1 (`.env.example`) | Terminado |
+| T4 Captura de personas | Arianna | Keithlyn | 3 | (Ari: completar) | |
+| T5 Disponibilidad | Aleny | — | 3 | Código base del curso, comprobado en P4–P6 | Terminado |
+| T6 Crear reservas | Keithlyn | Aleny | 3 | PR #3, `evidencia_T6_reservas.md` | Terminado |
+| T7 Formulario y accesibilidad | Keithlyn | Aleny | 3 | PR #5, `evidencia_T7_formulario.md` | Terminado |
+| T8 Integración AJAX | Aleny | Arianna | 3 | PR #2 (filtro por tutor con `fetch`) | Terminado |
+| T9 Listado y cancelación | Arianna | Keithlyn | 3 | PR #6 (mensajes de cancelación y prueba de doble cancelación) | Terminado |
+| T10 Resumen y pruebas | Keithlyn | Aleny | 3 | PR #7, `pruebas.md` | Terminado |
+| T11 Instalación y PowerPoint | Aleny | Arianna | 3 | PR #8 (`documentacion/README.md`), diapositivas 04, 05 y 05B | Terminado |
+| T12 Guion y edición de video | Arianna | Keithlyn | 3 | (Ari: completar) | |
+
+## Cierre de cada encuentro
+
+Fecha: 2026-12-04
+Terminado y comprobación que pasó: elegimos la variante C (tutorías) y repartimos las letras A, B y C. Keithlyn creó el repositorio y las demás lo clonamos con GitHub Desktop. Cada una ejecutó la app base en su computadora.
+Bloqueo y mensaje observado: ninguno importante; esperamos a que todas pudieran conectarse.
+Cambio acordado en la distribución: ninguno.
+Archivo y siguiente acción para retomar: `codigo/sql/tutorias.sql` (cuarto tutor) y `.env.example`.
+
+Fecha: 2026-12-05
+Terminado y comprobación que pasó: se unieron los PR #1 (configuración), #3 (crear reservas), #2 (cuarto tutor y filtro) y #4 (diagrama). La app corre con 4 tutores y el filtro funciona.
+Bloqueo y mensaje observado: en la computadora de Aleny, XAMPP no dejaba entrar a MariaDB porque las tablas de privilegios estaban dañadas (error de Aria). Se reparó con `REPAIR TABLE` después de hacer una copia.
+Cambio acordado en la distribución: Keithlyn esperó a que se uniera el PR #2 antes de tocar `index.html`, para evitar conflictos.
+Archivo y siguiente acción para retomar: `templates/index.html` (T7) y `static/app.js` (cancelación).
+
+Fecha: 2026-12-06
+Terminado y comprobación que pasó: se unió el PR #5 (formulario y accesibilidad) con su evidencia de teclado, zoom 200 % y 360px. Aleny preparó el borrador del README.
+Bloqueo y mensaje observado: ninguno.
+Cambio acordado en la distribución: el README se sube cuando Arianna y Keithlyn terminen su código.
+Archivo y siguiente acción para retomar: `static/app.js` (PR de Arianna) y `pruebas.md`.
+
+Fecha: 2026-12-07
+Terminado y comprobación que pasó: se unieron el PR #6 (cancelación) y el PR #8 (README). Keithlyn abrió el PR #7 con la matriz P1–P14. Arianna siguió la instalación del README desde cero y le funcionó (24 passed). Preparamos las diapositivas en Canva.
+Bloqueo y mensaje observado: ninguno.
+Cambio acordado en la distribución: Arianna registró la "instalación por otro integrante" directamente en la rama del PR #7.
+Archivo y siguiente acción para retomar: `Ficha_entrega.md`, etiqueta `v1.0-entrega`, video y ZIP.
+
+## Evidencia individual
+
+Nombre: Aleny (Persona B)
+Código que implementé y decisión que tomé: agregué el cuarto tutor (José Maldonado, Física) en `tutorias.sql` y ajusté los nombres y materias de los demás. También hice el filtro por tutor en la sección 3 (`index.html` y `app.js`). Decidí que el filtro solo cambie la lista y no el resumen, para que el porcentaje del día siempre cuente a todos los tutores. Cuando no hay reservas del tutor filtrado, el mensaje lo dice y sugiere elegir "Todos".
+Contribución que revisé y observación realizada: revisé y aprobé los PR de Keithlyn (#1, #3, #5 y #7). En el #7 dejé un comentario en la línea 30 porque el mensaje del filtro estaba incompleto, y propuse una prueba que podría hacerlo fallar: filtrar por José Maldonado, cancelar su única reserva y comprobar el mensaje y que el resumen baje de 2 a 1.
+Conexión que puedo explicar entre dos capas: al cambiar el filtro, `app.js` llama con `fetch` a `GET /api/reservas?fecha=...&recurso_id=...`. Flask valida los parámetros y SQLAlchemy filtra con `WHERE recurso_id = ...`. La respuesta JSON se convierte en la lista. El resumen usa otra ruta (`/api/resumen`) sin el filtro.
+Prueba que diseñé o ejecuté y resultado: hice la prueba de concurrencia con dos pestañas: la misma hora con Daniel Cruz para dos personas distintas. La primera dio 201 y la segunda 409 (`UNIQUE(recurso_id, inicio)`), y el formulario conservó los datos. Las capturas están en las diapositivas 05 y 05B.
+
+Nombre: Arianna (Persona A)
+Código que implementé y decisión que tomé: (completar)
+Contribución que revisé y observación realizada: (completar)
+Conexión que puedo explicar entre dos capas: (completar)
+Prueba que diseñé o ejecuté y resultado: (completar)
+
+Nombre: Keithlyn (Persona C)
+Código que implementé y decisión que tomé: (completar)
+Contribución que revisé y observación realizada: (completar)
+Conexión que puedo explicar entre dos capas: (completar)
+Prueba que diseñé o ejecuté y resultado: (completar)
