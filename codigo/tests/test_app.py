@@ -124,14 +124,8 @@ def test_claves_foraneas_y_tres_tablas(client):
 
 
 def test_cancelar_dos_veces_devuelve_404(client):
-
-
-
     r = client.post("/api/reservas", json=reserva())
     assert r.status_code == 201
     rid = r.json["id"]
     assert client.delete(f"/api/reservas/{rid}").status_code == 204
-
     assert client.delete(f"/api/reservas/{rid}").status_code == 404
-
-

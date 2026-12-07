@@ -91,13 +91,13 @@ async function listar() {
     detalle.textContent = r.motivo; // Trata los datos como texto, nunca como HTML.
     const boton = document.createElement("button");
     boton.type = "button";
-    boton.textContent = `Cancelar reserva ${r.id}: ${r.recurso}, ${r.inicio.replace("T"," ")}`;
+    boton.textContent = `Cancelar reserva #${r.id}: ${r.persona} con ${r.recurso}, ${r.inicio.replace("T"," ")}`;
     boton.addEventListener("click", async () => {
       if (!window.confirm(`¿Cancelar la reserva #${r.id} de ${r.persona} con ${r.recurso} el ${r.inicio.replace("T", " ")}? Se eliminará y se liberará su hora.`)) return;
       boton.disabled = true;
       try {
         await api(`/api/reservas/${r.id}`, {method: "DELETE"});
-       informar(`Reserva #${r.id} cancelada: ${r.recurso}, ${r.inicio.replace("T", " ")}.`);
+        informar(`Reserva #${r.id} de ${r.persona} cancelada: ${r.recurso}, ${r.inicio.replace("T", " ")}.`);
         await Promise.all([listar(), horarios()]);
         $("titulo-lista").focus();
       } catch (error) { informar(error.message, true); boton.disabled = false; }
