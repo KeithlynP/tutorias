@@ -50,7 +50,10 @@ Prueba repetida y resultado: al encender Flask otra vez y escoger la hora, la re
 
 ## Instalación por otro integrante
 
-Quién la hizo: (pendiente: compañera que no configuró inicialmente)
-Base nueva utilizada:
-Pasos del README que debieron corregirse:
-Resultado del recorrido completo:
+- Integrante: Arianna (ari762)
+- Fecha: 07/12/2026
+- Entorno: Windows 11, Python 3.13.7, MariaDB 10.4.32 (XAMPP)
+- Pasos seguidos: los del README (sección Instalación), sin ayuda externa.
+- Resultado: la app arrancó en http://127.0.0.1:5000; registré una persona y creé una reserva sin errores.
+- Pruebas automáticas: 24 passed.
+- Problemas encontrados: ninguno con los pasos del README.
