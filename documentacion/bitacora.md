@@ -6,10 +6,10 @@ Acuerdos de comunicación y revisión: nos comunicamos por WhatsApp. Cada tarea 
 
 | Tarea | Responsable | Revisor | Esfuerzo previsto | Evidencia o archivo | Estado |
 |---|---|---|---|---|---|
-| T1 Requisitos y boceto | Arianna | Keithlyn | 3 | (Ari: Flujo funcional (diapositiva 3) | Terminado |
+| T1 Requisitos y boceto | Arianna | Keithlyn | 3 | Ari: Flujo funcional (diapositiva 2) | Terminado |
 | T2 Modelo y SQL | Aleny | Arianna | 3 | PR #2 (cuarto tutor en `tutorias.sql`), PR #4 (`diagrama_datos.png`) | Terminado |
 | T3 Configuración y conexión | Keithlyn | Aleny | 3 | PR #1 (`.env.example`) | Terminado |
-| T4 Captura de personas | Arianna | Keithlyn | 3 | (Ari: Código base, comprobado al registrar personas en la instalación | Terminado |
+| T4 Captura de personas | Arianna | Keithlyn | 3 | Ari: Código base, comprobado al registrar personas en la instalación | Terminado |
 | T5 Disponibilidad | Aleny | — | 3 | Código base del curso, comprobado en P4–P6 | Terminado |
 | T6 Crear reservas | Keithlyn | Aleny | 3 | PR #3, `evidencia_T6_reservas.md` | Terminado |
 | T7 Formulario y accesibilidad | Keithlyn | Aleny | 3 | PR #5, `evidencia_T7_formulario.md` | Terminado |
@@ -17,7 +17,7 @@ Acuerdos de comunicación y revisión: nos comunicamos por WhatsApp. Cada tarea 
 | T9 Listado y cancelación | Arianna | Keithlyn | 3 | PR #6 (mensajes de cancelación y prueba de doble cancelación) | Terminado |
 | T10 Resumen y pruebas | Keithlyn | Aleny | 3 | PR #7, `pruebas.md` | Terminado |
 | T11 Instalación y PowerPoint | Aleny | Arianna | 3 | PR #8 (`documentacion/README.md`), diapositivas 04, 05 y 06 | Terminado |
-| T12 Guion y edición de video | Arianna | Keithlyn | 3 | (Ari:Video (en edición) | |
+| T12 Guion y edición de video | Arianna | Keithlyn | 3 | Ari:Video (en edición) | En curso |
 
 ## Cierre de cada encuentro
 
