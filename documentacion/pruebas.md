@@ -27,7 +27,7 @@ Responsables: Keithlyn (Persona C, T10). P4–P6 y P14 provienen de la evidencia
 | P12 | Detener Flask e intentar crear una reserva | Mensaje comprensible; datos conservados | "No hay conexión con Flask. Verifica el servidor e intenta de nuevo." Se conservan persona, tutor, fecha y motivo; la hora se vacía porque la app intenta recargar los horarios | Pasó (con observación) | Captura | Keithlyn |
 | P13 | Motivo `<b>prueba</b> de texto` | Se ve literal; no se interpreta como HTML | Se muestra `<b>prueba</b> de texto` sin negrita | Pasó | Captura | Keithlyn |
 | P14 | Crear una reserva válida después de un 409 | 201; sesión utilizable tras rollback | 201 (reserva creada después de los conflictos) | Pasó | evidencia_T6_reservas.md | Keithlyn |
-| Prueba propia | Filtro de la sección 3 en "José Maldonado" con 2 reservas ese día | La lista muestra 1 fila; el resumen sigue contando 2 | Lista con solo la #5; resumen 2 de 36 (5.6 %). Sin resultados muestra "No hay reservas de José Maldonado — Física para esta fecha" | Pasó | Captura | Keithlyn |
+| Prueba propia | Filtro de la sección 3 en "José Maldonado" con 2 reservas ese día | La lista muestra 1 fila; el resumen sigue contando 2 | Lista con solo la #5; resumen 2 de 36 (5.6 %). Sin resultados muestra "No hay reservas de José Maldonado — Física para esta fecha. Elige "Todos" para ver las demás." | Pasó | Captura | Keithlyn |
 
 ## Cálculo manual del resumen (P9)
 
