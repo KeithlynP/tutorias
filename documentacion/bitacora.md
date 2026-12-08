@@ -54,10 +54,10 @@ Conexión que puedo explicar entre dos capas: al cambiar el filtro, `app.js` lla
 Prueba que diseñé o ejecuté y resultado: hice la prueba de concurrencia con dos pestañas: la misma hora con Daniel Cruz para dos personas distintas. La primera dio 201 y la segunda 409 (`UNIQUE(recurso_id, inicio)`), y el formulario conservó los datos. Las capturas están en las diapositivas 05 y 05B.
 
 Nombre: Arianna (Persona A)
-Código que implementé y decisión que tomé: (completar)
-Contribución que revisé y observación realizada: (completar)
-Conexión que puedo explicar entre dos capas: (completar)
-Prueba que diseñé o ejecuté y resultado: (completar)
+Código que implementé y decisión que tomé: Cambié app.js para que el botón, la confirmación y el mensaje final de cancelar muestren persona, tutor, fecha y hora de la reserva. Decisión: usar los datos que ya llegan de GET /api/reservas, sin tocar el servidor ni la base de datos.
+Contribución que revisé y observación realizada: Revisé el #2 , #4 y #8 En el PR #2 de Aleny (cuarto tutor y filtro por tutor). Lo probé en mi computadora y lo aprobé, el filtro muestra solo las reservas del tutor elegido y el resumen sigue en 2/36 (5.6 %). 
+Conexión que puedo explicar entre dos capas: Los datos de cada reserva (r.recurso, r.persona, r.inicio) salen de la base de datos, pasan por Flask en GET /api/reservas y JavaScript los muestra en el botón y en el cuadro de confirmación.
+Prueba que diseñé o ejecuté y resultado: test_cancelar_dos_veces_devuelve_404 en tests/test_app.py: la primera cancelación devuelve 204 y la segunda 404. Resultado: 24 passed.
 
 Nombre: Keithlyn (Persona C)
 Código que implementé y decisión que tomé: (completar)
