@@ -60,7 +60,7 @@ Conexión que puedo explicar entre dos capas: Los datos de cada reserva (r.recur
 Prueba que diseñé o ejecuté y resultado: test_cancelar_dos_veces_devuelve_404 en tests/test_app.py: la primera cancelación devuelve 204 y la segunda 404. Resultado: 24 passed.
 
 Nombre: Keithlyn (Persona C)
-Código que implementé y decisión que tomé: (completar)
-Contribución que revisé y observación realizada: (completar)
-Conexión que puedo explicar entre dos capas: (completar)
-Prueba que diseñé o ejecuté y resultado: (completar)
+Código que implementé y decisión que tomé: configuré `.env.example` y el usuario `fullstack_app` (T3), y en `index.html` cambié el texto "recurso" por `{{ config.recurso|lower }}` (T7). Decidí usar la variable de Jinja para que el texto se adapte solo y funcione también con salas y equipos.
+Contribución que revisé y observación realizada: revisé y aprobé el PR #6 de Arianna. Comprobé que los mensajes nuevos usan `textContent` y no `innerHTML`, y le sugerí añadir "#" y la persona en el botón y el mensaje final; lo corrigió.
+Conexión que puedo explicar entre dos capas: `app.js` envía un `fetch` POST a `/api/reservas`, Flask valida y SQLAlchemy hace el INSERT. Si `UNIQUE` rechaza un duplicado, Flask hace rollback, responde 409 y `app.js` muestra el mensaje sin recargar.
+Prueba que diseñé o ejecuté y resultado: P11 de concurrencia con `Promise.all` (dos solicitudes al mismo tiempo, mismo tutor y hora): una dio 201, la otra 409, y en MySQL `COUNT(*) = 1`.
