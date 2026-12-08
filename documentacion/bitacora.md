@@ -17,7 +17,7 @@ Acuerdos de comunicación y revisión: nos comunicamos por WhatsApp. Cada tarea 
 | T9 Listado y cancelación | Arianna | Keithlyn | 3 | PR #6 (mensajes de cancelación y prueba de doble cancelación) | Terminado |
 | T10 Resumen y pruebas | Keithlyn | Aleny | 3 | PR #7, `pruebas.md` | Terminado |
 | T11 Instalación y PowerPoint | Aleny | Arianna | 3 | PR #8 (`documentacion/README.md`), diapositivas 04, 05 y 06 | Terminado |
-| T12 Guion y edición de video | Arianna | Keithlyn | 3 | (Ari:Video (en edición) |  |
+| T12 Guion y edición de video | Arianna | Keithlyn | 3 | (Ari:Video (en edición) | |
 
 ## Cierre de cada encuentro
 
