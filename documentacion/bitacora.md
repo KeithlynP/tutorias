@@ -6,7 +6,7 @@ Acuerdos de comunicación y revisión: nos comunicamos por WhatsApp. Cada tarea 
 
 | Tarea | Responsable | Revisor | Esfuerzo previsto | Evidencia o archivo | Estado |
 |---|---|---|---|---|---|
-| T1 Requisitos y boceto | Arianna | Keithlyn | 3 | (Ari: Flujo funcional (diapositiva 3) | Terminado|
+| T1 Requisitos y boceto | Arianna | Keithlyn | 3 | (Ari: Flujo funcional (diapositiva 3) | Terminado |
 | T2 Modelo y SQL | Aleny | Arianna | 3 | PR #2 (cuarto tutor en `tutorias.sql`), PR #4 (`diagrama_datos.png`) | Terminado |
 | T3 Configuración y conexión | Keithlyn | Aleny | 3 | PR #1 (`.env.example`) | Terminado |
 | T4 Captura de personas | Arianna | Keithlyn | 3 | (Ari: Código base, comprobado al registrar personas en la instalación | Terminado |
