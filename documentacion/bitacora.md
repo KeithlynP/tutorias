@@ -16,7 +16,7 @@ Acuerdos de comunicación y revisión: nos comunicamos por WhatsApp. Cada tarea 
 | T8 Integración AJAX | Aleny | Arianna | 3 | PR #2 (filtro por tutor con `fetch`) | Terminado |
 | T9 Listado y cancelación | Arianna | Keithlyn | 3 | PR #6 (mensajes de cancelación y prueba de doble cancelación) | Terminado |
 | T10 Resumen y pruebas | Keithlyn | Aleny | 3 | PR #7, `pruebas.md` | Terminado |
-| T11 Instalación y PowerPoint | Aleny | Arianna | 3 | PR #8 (`documentacion/README.md`), diapositivas 04, 05 y 05B | Terminado |
+| T11 Instalación y PowerPoint | Aleny | Arianna | 3 | PR #8 (`documentacion/README.md`), diapositivas 04, 05 y 06 | Terminado |
 | T12 Guion y edición de video | Arianna | Keithlyn | 3 | (Ari: completar) | |
 
 ## Cierre de cada encuentro
@@ -51,7 +51,7 @@ Nombre: Aleny (Persona B)
 Código que implementé y decisión que tomé: agregué el cuarto tutor (José Maldonado, Física) en `tutorias.sql` y ajusté los nombres y materias de los demás. También hice el filtro por tutor en la sección 3 (`index.html` y `app.js`). Decidí que el filtro solo cambie la lista y no el resumen, para que el porcentaje del día siempre cuente a todos los tutores. Cuando no hay reservas del tutor filtrado, el mensaje lo dice y sugiere elegir "Todos".
 Contribución que revisé y observación realizada: revisé y aprobé los PR de Keithlyn (#1, #3, #5 y #7). En el #7 dejé un comentario en la línea 30 porque el mensaje del filtro estaba incompleto, y propuse una prueba que podría hacerlo fallar: filtrar por José Maldonado, cancelar su única reserva y comprobar el mensaje y que el resumen baje de 2 a 1.
 Conexión que puedo explicar entre dos capas: al cambiar el filtro, `app.js` llama con `fetch` a `GET /api/reservas?fecha=...&recurso_id=...`. Flask valida los parámetros y SQLAlchemy filtra con `WHERE recurso_id = ...`. La respuesta JSON se convierte en la lista. El resumen usa otra ruta (`/api/resumen`) sin el filtro.
-Prueba que diseñé o ejecuté y resultado: hice la prueba de concurrencia con dos pestañas: la misma hora con Daniel Cruz para dos personas distintas. La primera dio 201 y la segunda 409 (`UNIQUE(recurso_id, inicio)`), y el formulario conservó los datos. Las capturas están en las diapositivas 05 y 05B.
+Prueba que diseñé o ejecuté y resultado: hice la prueba de concurrencia con dos pestañas: la misma hora con Daniel Cruz para dos personas distintas. La primera dio 201 y la segunda 409 (`UNIQUE(recurso_id, inicio)`), y el formulario conservó los datos. Las capturas están en las diapositivas 05 y 06.
 
 Nombre: Arianna (Persona A)
 Código que implementé y decisión que tomé: Cambié app.js para que el botón, la confirmación y el mensaje final de cancelar muestren persona, tutor, fecha y hora de la reserva. Decisión: usar los datos que ya llegan de GET /api/reservas, sin tocar el servidor ni la base de datos.
