@@ -1,0 +1,128 @@
+Transcripción del video – Citas de tutoría (COMP2053)
+Equipo: Arianna (Persona A), Aleny (Persona B), Keithlyn (Persona C)
+Duración: 17:19
+
+[Arianna – Persona A]
+00:00:03 Hola, mi nombre es Arianna y soy la persona A.
+00:00:07 Mi compañera Aleny es la persona B y mi compañera Keithlyn es la persona C.
+00:00:13 Somos del curso COMP2053 y les presentamos Citas de tutoría, un panel para agendar tutorías.
+00:00:25 Aquí, como ven, tenemos el repositorio de GitHub.
+00:00:29 Aquí pueden ver la tabla de contenido y ahora vamos a empezar con el problema y el alcance.
+00:00:37 El problema es que cuando las tutorías se agendan a mano, se chocan los horarios y se olvidan reservas, y nuestra aplicación puede resolver eso.
+00:00:48 Nuestra aplicación permite registrar personas, ver los horarios libres de cada tutor, reservar, cancelar y ver el resumen del día.
+00:00:58 Es un prototipo local con datos ficticios, sin inicio de sesión, pagos ni despliegue público.
+00:01:07 Ahora les voy a pasar con mi compañera Keithlyn, que va a estar hablando de la arquitectura de nuestra página.
+
+[Keithlyn – Persona C]
+00:01:14 Mi nombre es Keithlyn Pagan y yo fui la persona C de nuestro equipo.
+00:01:19 Comenzamos.
+00:01:20 Primero voy a explicar cómo está organizada nuestra aplicación y qué función tiene cada una de sus partes. Nuestra aplicación está dividida en varias partes como tal, y cada una se encarga de una tarea diferente.
+00:01:37 Esto nos ayuda a que el código sea más fácil de entender y trabajar, y así podemos probarlo en grupo.
+00:01:44 Primero tenemos la parte visual, que es lo que ve la persona cuando utiliza la aplicación.
+00:01:50 Para esta parte utilizamos HTML para crear los formularios y CSS para organizar cómo se ve la página, tanto en una computadora como en un celular.
+00:02:04 También usamos Jinja, que nos permite adaptar algunos textos dependiendo del proyecto.
+00:02:10 Por ejemplo, en nuestro caso aparece el nombre "Citas de tutoría", que lo vemos por aquí.
+00:02:22 Tenemos también "tutor o tutora", que lo tenemos por acá.
+00:02:27 Después también utilizamos JavaScript, que se encuentra en el archivo app.js en Visual Studio Code.
+00:02:40 Déjame demostrarlo por aquí, si se puede ver. Entiendo que sí. Continuamos con la parte visual.
+00:02:48 Esta parte se encarga de responder a las acciones del usuario.
+00:02:53 Por ejemplo, alguien puede seleccionar un tutor o persona.
+00:02:59 Presiona, perdón, un botón.
+00:03:01 JavaScript va a enviar la información al servidor usando fetch.
+00:03:06 Esto permite que la página se actualice sin tener que recargarla, y a esto se le conoce como AJAX.
+00:03:16 La siguiente parte es Flask, que funciona como el servidor de nuestra aplicación.
+00:03:22 Está programado en Python y se encarga de recibir la información y verificar que los datos sean correctos.
+00:03:30 Por ejemplo, tiene rutas como /api/reservas y /api/resumen.
+00:03:39 Es importante que vuelva a validar la información, porque no podemos depender solamente de lo que se escribe en el formulario.
+00:03:47 También utilizamos SQLAlchemy, que sirve como intermediario entre Python y la base de datos, y convierte las instrucciones en consultas SQL.
+00:04:01 Finalmente, tenemos MySQL, que no me permite abrirlo, que es donde se guarda toda la información.
+00:04:08 En nuestro caso, los datos están organizados en tres tablas: personas, recursos y reservas.
+
+[Aleny – Persona B]
+00:04:16 Hola, soy Aleny, la persona B del equipo.
+00:04:20 Mi parte fue el modelo de datos, el cuarto tutor y el filtro por tutor.
+00:04:28 Aquí tengo el modelo de tres tablas. La base de datos tiene exactamente tres tablas, comenzando con personas, que guarda los estudiantes que piden la tutoría, y el email es único.
+00:04:44 La segunda tabla sería recursos, la cual guarda los tutores, y el campo categoría es la materia que atiende cada uno.
+00:04:52 Y por último, la tabla de reservas, que guarda cada cita de una hora y une a una persona con un tutor en una fecha y hora.
+00:05:02 Pasamos con las relaciones PK y FK, primary key y foreign key.
+00:05:09 En este caso, cada tabla tiene un id como llave primaria.
+00:05:16 En reservas, persona_id y recurso_id son llaves foráneas.
+00:05:25 Por eso, la relación es de uno a muchos.
+00:05:27 Una persona puede tener muchas citas, y un tutor también.
+00:05:33 Así que pasamos a las restricciones UNIQUE en Visual Studio Code, en este caso, específicamente la línea de código número 33 y la número 34.
+00:05:54 En este caso, la línea 33, UNIQUE(recurso_id, inicio), significa que un tutor no puede tener dos citas a la misma hora.
+00:06:09 Y la línea 34, UNIQUE(persona_id, inicio), significa que un estudiante tampoco puede tener dos citas a la misma hora, aunque elija otro tutor.
+00:06:23 Si alguien lo intenta, la base de datos lo rechaza y Flask responde 409 Conflict. Eso se ve en la demo.
+00:06:34 Y mis personalizaciones: pasamos al navegador, aquí está la página, y como podemos ver, ya tengo colocada la fecha, que es diciembre 15 de 2026, en este caso 15 de diciembre de 2026.
+00:06:58 Bajamos a la tercera sección, en la cual también agregué el cuarto tutor, que es José Maldonado, de Física.
+00:07:12 Con él, la capacidad del día es de 4 tutores por 9 bloques, o sea, 36 citas.
+00:07:20 El filtro actualmente está en "Todos" y está por tutor.
+00:07:30 Con "Todos" se ven las dos reservas del 15 de diciembre.
+00:07:34 Y si cambiamos este filtro a José Maldonado, que da Física, la lista solo muestra su reserva, pero el resumen sigue contando a todos los tutores: 2 de 36.
+00:07:51 Lo decidí así para que el porcentaje del día siempre sea correcto.
+00:07:57 Este sería el modelo de datos.
+00:08:00 Ahora veamos la aplicación funcionando.
+
+[Arianna – Persona A]
+00:08:04 Ahora les voy a explicar el alta, que es crear una reserva.
+00:08:10 Primero vamos a escoger la persona, vamos a escoger aquí a Sonia; vamos a escoger un tutor, vamos a escoger a José Maldonado; le vamos a escoger la fecha.
+00:08:20 Vamos a hacer el 11. Vamos a coger una hora, vamos a coger las 11 de la mañana. Vamos a escribir un motivo breve ficticio: ayuda de examen. Vamos a crear la reserva. Aquí pueden ver la lista. Pueden ver que aquí sale que hay una reserva creada, pueden ver quién tiene la reserva, la hora, la fecha, el tutor y el nombre.
+00:08:50 ¿Y la descripción?
+00:08:54 Ahora yo les pasaré a Keithlyn, que va a hablar del conflicto con el programa si 2 personas intentan coger una reserva con el mismo tutor.
+
+[Keithlyn – Persona C]
+00:09:14 Ahora continuamos con la próxima parte, que viene siendo el conflicto en el demo.
+00:09:20 Continuamos en esta parte. Voy a demostrar qué sucede cuando 2 personas intentan reservar el mismo horario al mismo tiempo y cómo el sistema evita que esto pueda ocurrir.
+00:09:34 Normalmente la aplicación no muestra los horarios que ya están ocupados, pero para esta prueba voy a enviar 2 reservas al mismo tiempo, con el mismo tutor y la misma hora, pero para dos personas distintas.
+00:09:54 Como podemos ver, rapidito por aquí: un nombre ficticio, era este; seleccionar el mismo tutor.
+00:10:24 La misma fecha, a las 8, disponible.
+00:10:30 El motivo breve: ayuda, tarea.
+00:10:35 Ok, aún no vamos a crear la reserva todavía. Vamos a ir a la próxima pestaña.
+00:10:47 Espero que se pueda ver correctamente.
+00:10:54 La misma fecha, horario.
+00:11:01 Vamos a ponerle el mismo motivo, por si acaso.
+00:11:05 La tarea.
+00:11:08 Ok, ahora le vamos a dar, a ver si me funciona la tecla.
+00:11:30 Ok, y como podemos ver, nos da la solicitud.
+00:11:36 Como podemos ver, una de las solicitudes se completa correctamente y recibe una respuesta, la 201.
+00:11:47 Sin embargo, se me congeló la laptop por un segundo.
+00:11:54 Sin embargo, la otra recibe un error. Voy a buscar por aquí la tecla F12.
+00:12:05 Crear la reserva.
+00:12:07 Le damos aquí, y este recibió el error 409.
+00:12:20 Esto significa que hay un conflicto, porque el horario ya está reservado.
+00:12:29 Si vemos la pestaña de Network, podemos ver las dos solicitudes y revisar la respuesta que se recibió de cada una.
+00:12:44 La parte importante es que no es JavaScript quien decide cuál reserva se va a guardar.
+00:12:54 Esa protección viene directamente desde la base de datos, y MySQL tiene una restricción que se llama UNIQUE.
+00:13:05 Esta evita que, por ejemplo, se guarden 2 reservas al mismo tiempo, el mismo recurso a la misma hora.
+00:13:15 Cuando la base de datos detecta el conflicto, Flask va a recibir el error y cancela los cambios para evitar guardar información incompleta, y devuelve el código 409.
+00:13:30 De esta manera, aunque 2 personas intenten reservar el mismo horario al mismo tiempo, el sistema evita que se guarden dos reservas en el mismo horario.
+
+[Arianna – Persona A]
+00:13:42 Ahora les voy a estar explicando cómo hacer la cancelación de una reserva y qué ocurriría en el sistema.
+00:13:52 Vamos a hacerla con la misma persona, Sonia, y su reserva con José Maldonado.
+00:14:00 Primero vamos a undir "Cancelar reserva".
+00:14:09 Aquí, como pueden ver, sale un mensaje que dice: "¿Cancelar la reserva de Sonia con José Maldonado el 11 a las 11:00? Se eliminará y se liberará la hora del tutor."
+00:14:22 Undimos OK, y al undirle OK, la lista de tutores será refrescada y no tendrá ninguna reserva entonces.
+00:14:35 Si vamos a la parte de abajo, veremos que la reserva de Sonia es cancelada y se puede ver la hora, el tutor y el día. Y con esto terminaríamos lo que sería el registro, la reserva y la cancelación de nuestra plataforma.
+00:15:03 Mi contribución fue el listado y la cancelación de reservas.
+00:15:06 Implementé que cada reserva del listado tenga un botón de cancelar, y que ese botón diga el número de reserva, el tutor, y la fecha y la hora de la reserva.
+00:15:17 Tomé la decisión para que el texto del botón sea descriptivo, para que una persona con lector de pantalla sepa qué reserva se va a cancelar.
+00:15:27 También agregué un mensaje de confirmación antes de borrar, que está en la línea de código 96. También hice una prueba: al crear una reserva y cancelarla, comprobé que respondía 204.
+00:15:54 Luego intenté cancelar otra vez y comprobé que responde 404, porque ya no existe.
+00:16:00 Con esta prueba, los 24 tests pasaron.
+00:16:03 También revisé el PR #2 de Aleny.
+00:16:06 Probé el código en mi computadora y lo aprobé.
+00:16:09 Ahora vamos con el aprendizaje y la contribución de Aleny.
+
+[Aleny – Persona B]
+00:16:18 Soy Aleny.
+00:16:19 En mi caso, lo más que aprendí fue que las reglas importantes, como no repetir citas, conviene ponerlas en la base de datos con UNIQUE y no solo en el formulario.
+00:16:34 También aprendí a trabajar en equipo con ramas y pull requests en GitHub.
+00:16:40 Muchas gracias.
+
+[Keithlyn – Persona C]
+00:16:43 Ok, soy Keithlyn.
+00:16:44 Mi parte fue la configuración del proyecto, crear reservas, el formulario con accesibilidad y el registro de pruebas.
+00:16:51 Lo que más aprendí fue cómo Flask valida los datos y cómo la base de datos evita las reservas duplicadas con UNIQUE.
+00:17:00 Ahora, con esto terminamos nuestra presentación. Cubrimos el flujo completo: registrar, reservar y cancelar, con pruebas y la documentación.
+00:17:14 Gracias por ver nuestro proyecto.
